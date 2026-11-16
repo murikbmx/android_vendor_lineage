@@ -984,7 +984,17 @@ function build_kernel() {
             repo_init_args+=("--repo-rev" "${REPO_VERSION}")
         fi
 
-        yes | repo init -u https://github.com/LineageOS/${target_kernel_manifest}.git ${repo_init_args[@]} || [ $? -eq 141 ]
+        # Prefer a fork of the kernel manifest (KERNEL_MANIFEST_ORG, murikbmx by
+        # default) when it has the branch, so kernel changes kept in forks
+        # survive the sync; fall back to LineageOS otherwise.
+        local kernel_manifest_org="${KERNEL_MANIFEST_ORG:-murikbmx}"
+        if ! git ls-remote --exit-code --heads \
+                "https://github.com/${kernel_manifest_org}/${target_kernel_manifest}.git" \
+                "${lineage_version}" > /dev/null 2>&1; then
+            kernel_manifest_org=LineageOS
+        fi
+        echo "Kernel manifest: ${kernel_manifest_org}/${target_kernel_manifest}"
+        yes | repo init -u https://github.com/${kernel_manifest_org}/${target_kernel_manifest}.git ${repo_init_args[@]} || [ $? -eq 141 ]
         if [ $? -ne 0 ]; then
             echo "Kernel source repo init failed"
             popd > /dev/null
