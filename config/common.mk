@@ -145,6 +145,10 @@ PRODUCT_PACKAGES += \
     Jelly
 endif
 
+# Unwanted apps (see prebuilt/common/RemovePackages)
+PRODUCT_PACKAGES += \
+    RemovePackages
+
 ifeq ($(PRODUCT_IS_AUTOMOTIVE),)
 PRODUCT_PACKAGES += \
     LineageParts \
