@@ -18,7 +18,8 @@ PRODUCT_PACKAGES += \
     AvatarPicker \
     Backgrounds \
     Canvas \
-    Glimpse
+    Glimpse \
+    Weather
 
 # GboardWu (replaces LatinIME)
 $(call inherit-product-if-exists, vendor/gboard/gboard.mk)
