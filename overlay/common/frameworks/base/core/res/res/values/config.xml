@@ -188,4 +188,8 @@
     <string-array name="theming_defaults" translatable="false">
         <item>*|TONAL_SPOT|#63a3ad</item>
     </string-array>
+
+    <!-- System speech recognizer: Speech Services by Google. Selected as
+         voice_recognition_service as soon as it is installed. -->
+    <string name="config_systemSpeechRecognizer" translatable="false">com.google.android.tts</string>
 </resources>

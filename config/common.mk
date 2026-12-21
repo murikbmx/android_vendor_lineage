@@ -79,6 +79,10 @@ endif
 PRODUCT_COPY_FILES += \
     vendor/lineage/config/permissions/lineage-sysconfig.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/sysconfig/lineage-sysconfig.xml
 
+# Speech Services by Google: microphone for the system speech recognizer
+PRODUCT_COPY_FILES += \
+    vendor/lineage/config/permissions/default-permissions-google-speech.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/default-permissions/default-permissions-google-speech.xml
+
 # Lineage-specific init rc file
 PRODUCT_COPY_FILES += \
     vendor/lineage/prebuilt/common/etc/init/init.lineage-system_ext.rc:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/init/init.lineage-system_ext.rc

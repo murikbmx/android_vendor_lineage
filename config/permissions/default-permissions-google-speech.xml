@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Speech Services by Google (com.google.android.tts) is the system speech
+     recognizer (config_systemSpeechRecognizer). It is installed from the
+     Play Store, so it is not a system app: match it by Google's signing
+     certificate. Without RECORD_AUDIO every SpeechRecognizer client fails
+     with ERROR_CLIENT (5).
+-->
+<exceptions>
+    <exception
+        package="com.google.android.tts"
+        cert="7c:e8:3c:1b:71:f3:d5:72:fe:d0:4c:8d:40:c5:cb:10:ff:75:e6:d8:7d:9d:f6:fb:d5:3f:04:68:c2:90:50:53">
+        <permission name="android.permission.RECORD_AUDIO" fixed="false"/>
+    </exception>
+</exceptions>
